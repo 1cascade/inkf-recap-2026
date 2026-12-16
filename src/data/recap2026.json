@@ -1,0 +1,902 @@
+{
+  "year": 2026,
+  "next_year": 2027,
+  "channel": {
+    "name": "🔞 иди нахуй confession !",
+    "short_name": "ИНКФ",
+    "username": "IdInahyicF",
+    "url": "https://t.me/IdInahyicF",
+    "period": "01.01.2026 — 15.12.2026"
+  },
+  "seasons": [
+    {
+      "id": "winter",
+      "label": "Зима",
+      "title": "Новый год 2026",
+      "date": "01.01.2026",
+      "avatar": "avatars/winter.jpg",
+      "caption": "Вкатывались в 2026 с гирляндами, Мейбл и Диппером"
+    },
+    {
+      "id": "spring",
+      "label": "Весна",
+      "title": "ИНКФ Весна",
+      "date": "09.03.2026",
+      "avatar": "avatars/spring.jpg",
+      "caption": "Первая смена аватарки — шашлычный сезон и дядя Стэн"
+    },
+    {
+      "id": "summer",
+      "label": "Лето",
+      "title": "ИНКФ Лето",
+      "date": "16.06.2026",
+      "avatar": "avatars/summer.jpg",
+      "caption": "Пиковый июнь (853 тейка!), комары, чикибамбони и Corona"
+    },
+    {
+      "id": "autumn",
+      "label": "Осень",
+      "title": "Пора на учёбу!",
+      "date": "13.09.2026",
+      "avatar": "avatars/autumn.jpg",
+      "caption": "1 сентября, тыквы и бесконечные тейки про школу и преподов"
+    }
+  ],
+  "stats": {
+    "total_posts": 5328,
+    "text_posts": 5172,
+    "media_posts": 591,
+    "media_ratio_pct": 11.1,
+    "skipped_ads_count": 413,
+    "takes_bot_count": 4959,
+    "continuations_count": 51,
+    "neanon_posts_count": 561,
+    "unique_neanons_count": 233,
+    "anon_ratio_pct": 89.5,
+    "total_words": 189164,
+    "total_chars": 1103182,
+    "avg_words": 36.6,
+    "total_nahuy": 6700,
+    "total_reactions": 40501,
+    "total_comments": 0,
+    "night_posts_count": 291,
+    "avatar_changes": [
+      "09.03.2026",
+      "16.06.2026",
+      "13.09.2026"
+    ],
+    "busiest_month": {
+      "name": "Июнь",
+      "month": 6,
+      "count": 853
+    },
+    "quietest_month": {
+      "name": "Декабрь",
+      "month": 12,
+      "count": 73
+    },
+    "busiest_weekday": {
+      "name": "Среда",
+      "count": 849
+    },
+    "peak_hour": {
+      "label": "23:00–23:59 МСК",
+      "hour": 23,
+      "count": 368
+    },
+    "busiest_day": {
+      "date": "22.06.2026",
+      "count": 56
+    },
+    "months_breakdown": {
+      "Январь": 184,
+      "Февраль": 221,
+      "Март": 577,
+      "Апрель": 493,
+      "Май": 517,
+      "Июнь": 853,
+      "Июль": 738,
+      "Август": 613,
+      "Сентябрь": 558,
+      "Октябрь": 272,
+      "Ноябрь": 229,
+      "Декабрь": 73
+    },
+    "weekday_breakdown": {
+      "Понедельник": 826,
+      "Вторник": 837,
+      "Среда": 849,
+      "Четверг": 750,
+      "Пятница": 674,
+      "Суббота": 648,
+      "Воскресенье": 744
+    },
+    "hourly_breakdown": {
+      "00": 254,
+      "01": 174,
+      "02": 49,
+      "03": 48,
+      "04": 25,
+      "05": 41,
+      "06": 94,
+      "07": 121,
+      "08": 261,
+      "09": 338,
+      "10": 240,
+      "11": 271,
+      "12": 300,
+      "13": 264,
+      "14": 254,
+      "15": 246,
+      "16": 252,
+      "17": 271,
+      "18": 300,
+      "19": 304,
+      "20": 261,
+      "21": 294,
+      "22": 298,
+      "23": 368
+    },
+    "first_post_date": "01.01.2026 00:07",
+    "last_post_date": "15.12.2026 20:40",
+    "top_words": [
+      {
+        "word": "ненавижу",
+        "count": 230
+      },
+      {
+        "word": "постоянно",
+        "count": 128
+      },
+      {
+        "word": "хоть",
+        "count": 119
+      },
+      {
+        "word": "типо",
+        "count": 118
+      },
+      {
+        "word": "писать",
+        "count": 112
+      },
+      {
+        "word": "подруга",
+        "count": 105
+      },
+      {
+        "word": "мать",
+        "count": 104
+      },
+      {
+        "word": "чтоб",
+        "count": 104
+      },
+      {
+        "word": "мама",
+        "count": 101
+      },
+      {
+        "word": "кветиапин",
+        "count": 101
+      },
+      {
+        "word": "надеюсь",
+        "count": 96
+      },
+      {
+        "word": "равно",
+        "count": 95
+      },
+      {
+        "word": "чуть",
+        "count": 93
+      },
+      {
+        "word": "видео",
+        "count": 91
+      },
+      {
+        "word": "говорить",
+        "count": 91
+      }
+    ],
+    "top_emojis": [
+      {
+        "emoji": "❤",
+        "count": 9610
+      },
+      {
+        "emoji": "🤝",
+        "count": 6446
+      },
+      {
+        "emoji": "🍓",
+        "count": 2545
+      },
+      {
+        "emoji": "👍",
+        "count": 2460
+      },
+      {
+        "emoji": "❤‍🔥",
+        "count": 2235
+      },
+      {
+        "emoji": "💘",
+        "count": 2203
+      },
+      {
+        "emoji": "🙏",
+        "count": 2132
+      },
+      {
+        "emoji": "🤡",
+        "count": 1441
+      },
+      {
+        "emoji": "🔥",
+        "count": 1212
+      },
+      {
+        "emoji": "😱",
+        "count": 1118
+      },
+      {
+        "emoji": "💔",
+        "count": 960
+      },
+      {
+        "emoji": "💋",
+        "count": 957
+      }
+    ],
+    "top_neanons": [
+      {
+        "name": "кветиапин",
+        "count": 87
+      },
+      {
+        "name": "шкатулка",
+        "count": 29
+      },
+      {
+        "name": "ананас крутой",
+        "count": 26
+      },
+      {
+        "name": "radiances0",
+        "count": 15
+      },
+      {
+        "name": "Президент (Технократска",
+        "count": 15
+      },
+      {
+        "name": "кветиапенис",
+        "count": 13
+      },
+      {
+        "name": "карандаш",
+        "count": 12
+      },
+      {
+        "name": "стул",
+        "count": 10
+      },
+      {
+        "name": "прц",
+        "count": 10
+      },
+      {
+        "name": "сода",
+        "count": 8
+      },
+      {
+        "name": "елвой77",
+        "count": 7
+      },
+      {
+        "name": "Максвелл",
+        "count": 7
+      },
+      {
+        "name": "Киллер",
+        "count": 7
+      },
+      {
+        "name": "Крикеша",
+        "count": 6
+      },
+      {
+        "name": "чеширский",
+        "count": 6
+      }
+    ],
+    "top_admins": [
+      {
+        "name": "Чума | eLwoy⁷⁷",
+        "count": 154
+      },
+      {
+        "name": "Morast",
+        "count": 135
+      },
+      {
+        "name": "Матвей",
+        "count": 33
+      },
+      {
+        "name": "mórphine",
+        "count": 10
+      },
+      {
+        "name": "**boromirika**",
+        "count": 9
+      },
+      {
+        "name": "Disc",
+        "count": 8
+      },
+      {
+        "name": "ㅤ opium.",
+        "count": 6
+      },
+      {
+        "name": "Алексей Яойченко",
+        "count": 4
+      },
+      {
+        "name": "Discharge",
+        "count": 3
+      },
+      {
+        "name": "Алексей Опиумный",
+        "count": 1
+      }
+    ],
+    "top_nahuy_targets": [
+      {
+        "target": "мама",
+        "count": 34
+      },
+      {
+        "target": "бывшая",
+        "count": 28
+      },
+      {
+        "target": "отец",
+        "count": 27
+      },
+      {
+        "target": "мать",
+        "count": 25
+      },
+      {
+        "target": "одноклассники",
+        "count": 24
+      },
+      {
+        "target": "школа",
+        "count": 23
+      },
+      {
+        "target": "бывший",
+        "count": 21
+      },
+      {
+        "target": "батя",
+        "count": 19
+      },
+      {
+        "target": "родители",
+        "count": 19
+      },
+      {
+        "target": "подруга",
+        "count": 18
+      },
+      {
+        "target": "месячные",
+        "count": 18
+      },
+      {
+        "target": "пожалйста",
+        "count": 17
+      }
+    ]
+  },
+  "elvoy": {
+    "intro": "В 2026-м ИНКФ станет последним убежищем для тех, кто ещё помнит, что значит «ироничность», а не «политическая корректность». Там, где другие теряют чувство юмора, мы найдём его в мусорном баке — и это будет уже победа.",
+    "outro": "В 2027-м ИНКФ станет мемом, который переживёт всех, кто пытался его запретить. А мы будем смеяться, глядя, как они ищут нас в мусорных баках — и не находят.",
+    "awards": [
+      {
+        "title": "Главный кринж года",
+        "comment": "Когда «друзья» превращаются в паразитов, привязывающихся к тебе как блохи к собаке на пляже. В 2026-м мы наградим тех, кто научился ненавидеть даже своих «доверенных».",
+        "take": {
+          "id": 36817,
+          "date_str": "15.10.2026 00:35",
+          "snippet": "идите вы все нахуй\n\nладно не все, но блять все кто меня сука окружают, не считая моих доверенных друзей - НУ ИДИТЕ НАХУЙ, ПОЧЕМУ Я КАК НАЧИНАЮ ОБЩАТЬСЯ С КЕМ-ТО ОНИ ПРИВЯЗЫВАЮТСЯ ЗА ДВА ИЛИ ТРИ ДНЯ, НАВЯЗЫВАЮТСЯ ИЛИ ЛБЩАЮТСЯ СО МНОЙ РАДИ В…",
+          "neanon": null,
+          "reactions_total": 4,
+          "reactions_distinct": 3,
+          "top_emojis": [
+            {
+              "emoji": "😱",
+              "count": 2
+            },
+            {
+              "emoji": "🙏",
+              "count": 1
+            },
+            {
+              "emoji": "🗿",
+              "count": 1
+            }
+          ],
+          "link": "https://t.me/IdInahyicF/36817",
+          "sensitive": false,
+          "spoiler_reason": null
+        }
+      },
+      {
+        "title": "Чистая база года",
+        "comment": "За смелость называть хуйней не только политику, но и мультики с питомцами, которые выглядят как «рофл», но сделаны под чем-то невероятно грязным. Это искусство — не признавать компромиссов.",
+        "take": {
+          "id": 35850,
+          "date_str": "27.08.2026 01:01",
+          "snippet": "какое то новое фд \"Lesbian Space Princess\", пошло нахуй. \nнет, полная хуйня, серьезно. там буквально их питомец ПИЗДА. выглядит как рофл мультик, но под чем его делали вообще блять. оно по уебищности стоит выше того же отеля хазбин и мира…",
+          "neanon": "миидикс (больше не мета, ахуеть",
+          "reactions_total": 42,
+          "reactions_distinct": 9,
+          "top_emojis": [
+            {
+              "emoji": "💯",
+              "count": 23
+            },
+            {
+              "emoji": "👍",
+              "count": 6
+            },
+            {
+              "emoji": "🙏",
+              "count": 5
+            },
+            {
+              "emoji": "🗿",
+              "count": 2
+            }
+          ],
+          "link": "https://t.me/IdInahyicF/35850",
+          "sensitive": false,
+          "spoiler_reason": null
+        }
+      },
+      {
+        "title": "Премия Иди нахуй",
+        "comment": "За то, что сумел объединить в одном посту РКН, абортированных уродов и ютуб — и всё это с чувством личной обиды. В 2026-м мы вручим эту премию тому, кто превращает запреты в личный френдли фаер.",
+        "take": {
+          "id": 31011,
+          "date_str": "10.03.2026 12:50",
+          "snippet": "иди нахуй ркн, абортированные уроды бордельных шлюх, очко которых ебали по пять хуев за раз \n\nпозапрещали сайты которые нужны мне для учебы (в том числе ют, инст и прочее)\n\nнавешали цензуру на 70 БЛЯДСКИХ ПРОЦЕНТОВ ВСЕГО КОНТЕНТА В ИНТЕРНЕ…",
+          "neanon": "Крикеша нахуй",
+          "reactions_total": 58,
+          "reactions_distinct": 8,
+          "top_emojis": [
+            {
+              "emoji": "👍",
+              "count": 25
+            },
+            {
+              "emoji": "❤",
+              "count": 14
+            },
+            {
+              "emoji": "🔥",
+              "count": 5
+            },
+            {
+              "emoji": "🍓",
+              "count": 4
+            }
+          ],
+          "link": "https://t.me/IdInahyicF/31011",
+          "sensitive": false,
+          "spoiler_reason": null
+        }
+      }
+    ]
+  },
+  "featured": {
+    "top_reaction": {
+      "id": 37359,
+      "date_str": "02.12.2026 12:41",
+      "snippet": "трансы, идите нахуй. если тпарней просто жалко, и им хочется пожелать психотерапию и принятие себя, то с транс девушками другой разговор. нельзя стирать историю женщин, нельзя участвовать в женском спорте, нельзя ломится в женские простран…",
+      "neanon": null,
+      "reactions_total": 153,
+      "reactions_distinct": 7,
+      "top_emojis": [
+        {
+          "emoji": "❤",
+          "count": 67
+        },
+        {
+          "emoji": "🖕",
+          "count": 27
+        },
+        {
+          "emoji": "❤‍🔥",
+          "count": 22
+        },
+        {
+          "emoji": "💘",
+          "count": 19
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/37359",
+      "sensitive": true,
+      "spoiler_reason": "Острый холивар 18+ — нажми, чтобы раскрыть",
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    },
+    "most_controversial": {
+      "id": 33428,
+      "date_str": "11.06.2026 21:27",
+      "snippet": "Кто не любит папируса идите нахуй\n\nНеанон: Тайран Великолепный Настоящий",
+      "neanon": "Тайран Великолепный Настоящий",
+      "reactions_total": 40,
+      "reactions_distinct": 11,
+      "top_emojis": [
+        {
+          "emoji": "🙏",
+          "count": 15
+        },
+        {
+          "emoji": "🤝",
+          "count": 8
+        },
+        {
+          "emoji": "❤",
+          "count": 5
+        },
+        {
+          "emoji": "💋",
+          "count": 3
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/33428",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    },
+    "angriest_rant": {
+      "id": 36817,
+      "date_str": "15.10.2026 00:35",
+      "snippet": "идите вы все нахуй\n\nладно не все, но блять все кто меня сука окружают, не считая моих доверенных друзей - НУ ИДИТЕ НАХУЙ, ПОЧЕМУ Я КАК НАЧИНАЮ ОБЩАТЬСЯ С КЕМ-ТО ОНИ ПРИВЯЗЫВАЮТСЯ ЗА ДВА ИЛИ ТРИ ДНЯ, НАВЯЗЫВАЮТСЯ ИЛИ ЛБЩАЮТСЯ СО МНОЙ РАДИ В…",
+      "neanon": null,
+      "reactions_total": 4,
+      "reactions_distinct": 3,
+      "top_emojis": [
+        {
+          "emoji": "😱",
+          "count": 2
+        },
+        {
+          "emoji": "🙏",
+          "count": 1
+        },
+        {
+          "emoji": "🗿",
+          "count": 1
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/36817",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    },
+    "sharpest_short": {
+      "id": 36392,
+      "date_str": "19.09.2026 10:48",
+      "snippet": "Иди нахуй это нихуя не смешно, это мерзко",
+      "neanon": null,
+      "reactions_total": 53,
+      "reactions_distinct": 6,
+      "top_emojis": [
+        {
+          "emoji": "👍",
+          "count": 29
+        },
+        {
+          "emoji": "🤝",
+          "count": 16
+        },
+        {
+          "emoji": "🙏",
+          "count": 5
+        },
+        {
+          "emoji": "❤",
+          "count": 1
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/36392",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    },
+    "night_owl": {
+      "id": 35850,
+      "date_str": "27.08.2026 01:01",
+      "snippet": "какое то новое фд \"Lesbian Space Princess\", пошло нахуй. \nнет, полная хуйня, серьезно. там буквально их питомец ПИЗДА. выглядит как рофл мультик, но под чем его делали вообще блять. оно по уебищности стоит выше того же отеля хазбин и мира…",
+      "neanon": "миидикс (больше не мета, ахуеть",
+      "reactions_total": 42,
+      "reactions_distinct": 9,
+      "top_emojis": [
+        {
+          "emoji": "💯",
+          "count": 23
+        },
+        {
+          "emoji": "👍",
+          "count": 6
+        },
+        {
+          "emoji": "🙏",
+          "count": 5
+        },
+        {
+          "emoji": "🗿",
+          "count": 2
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/35850",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    },
+    "first_take": {
+      "id": 30292,
+      "date_str": "01.01.2026 00:07",
+      "snippet": "ИНКФ С НГ ВАС",
+      "neanon": null,
+      "reactions_total": 5,
+      "reactions_distinct": 2,
+      "top_emojis": [
+        {
+          "emoji": "💋",
+          "count": 4
+        },
+        {
+          "emoji": "🍓",
+          "count": 1
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/30292",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    },
+    "last_take": {
+      "id": 37449,
+      "date_str": "15.12.2026 20:40",
+      "snippet": "подписчики, есть идеи, че злому дипиру можно добавить? ну там хз, промт обновить или интеллект улучшить",
+      "neanon": null,
+      "reactions_total": 6,
+      "reactions_distinct": 1,
+      "top_emojis": [
+        {
+          "emoji": "🌭",
+          "count": 6
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/37449",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": null,
+      "award_title": null,
+      "emoji_score": null
+    }
+  },
+  "emoji_awards": [
+    {
+      "id": 37359,
+      "date_str": "02.12.2026 12:41",
+      "snippet": "трансы, идите нахуй. если тпарней просто жалко, и им хочется пожелать психотерапию и принятие себя, то с транс девушками другой разговор. нельзя стирать историю женщин, нельзя участвовать в женском спорте, нельзя ломится в женские простран…",
+      "neanon": null,
+      "reactions_total": 153,
+      "reactions_distinct": 7,
+      "top_emojis": [
+        {
+          "emoji": "❤",
+          "count": 67
+        },
+        {
+          "emoji": "🖕",
+          "count": 27
+        },
+        {
+          "emoji": "❤‍🔥",
+          "count": 22
+        },
+        {
+          "emoji": "💘",
+          "count": 19
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/37359",
+      "sensitive": true,
+      "spoiler_reason": "Острый холивар 18+ — нажми, чтобы раскрыть",
+      "award_key": "loved",
+      "award_title": "❤️ Самый любимый тейк",
+      "emoji_score": 86
+    },
+    {
+      "id": 36392,
+      "date_str": "19.09.2026 10:48",
+      "snippet": "Иди нахуй это нихуя не смешно, это мерзко",
+      "neanon": null,
+      "reactions_total": 53,
+      "reactions_distinct": 6,
+      "top_emojis": [
+        {
+          "emoji": "👍",
+          "count": 29
+        },
+        {
+          "emoji": "🤝",
+          "count": 16
+        },
+        {
+          "emoji": "🙏",
+          "count": 5
+        },
+        {
+          "emoji": "❤",
+          "count": 1
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/36392",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": "based",
+      "award_title": "🤝 Чистая база года",
+      "emoji_score": 50
+    },
+    {
+      "id": 36829,
+      "date_str": "17.10.2026 12:47",
+      "snippet": "ха-ха, школьнички идите нахуй, плаки плаки домашку дали да 😹\nну ниче страшного, дальше хуже, вот тейкеры которые щас в 7-8 классе будут визжать в следующем году из-за устного русского и истории, инд. проекта, дополнительных 150 часов обуче…",
+      "neanon": null,
+      "reactions_total": 43,
+      "reactions_distinct": 5,
+      "top_emojis": [
+        {
+          "emoji": "🤡",
+          "count": 30
+        },
+        {
+          "emoji": "🖕",
+          "count": 7
+        },
+        {
+          "emoji": "👎",
+          "count": 4
+        },
+        {
+          "emoji": "❤",
+          "count": 1
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/36829",
+      "sensitive": false,
+      "spoiler_reason": null,
+      "award_key": "clown",
+      "award_title": "🤡 Клоун / кринж года",
+      "emoji_score": 30
+    },
+    {
+      "id": 32060,
+      "date_str": "17.04.2026 12:12",
+      "snippet": "иди нахуй смерть. ты не дала моей маме даже доехать до больницы.",
+      "neanon": null,
+      "reactions_total": 56,
+      "reactions_distinct": 3,
+      "top_emojis": [
+        {
+          "emoji": "💔",
+          "count": 34
+        },
+        {
+          "emoji": "😢",
+          "count": 15
+        },
+        {
+          "emoji": "😨",
+          "count": 7
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/32060",
+      "sensitive": true,
+      "spoiler_reason": "Тяжёлый пост (утрата) — нажми, чтобы раскрыть",
+      "award_key": "tears",
+      "award_title": "😭 Драма и слёзы года",
+      "emoji_score": 49
+    },
+    {
+      "id": 31548,
+      "date_str": "29.03.2026 18:06",
+      "snippet": "Роскомнадзор и Единая Россия, идите нахуй мразоты ❤️",
+      "neanon": null,
+      "reactions_total": 31,
+      "reactions_distinct": 4,
+      "top_emojis": [
+        {
+          "emoji": "❤‍🔥",
+          "count": 24
+        },
+        {
+          "emoji": "💋",
+          "count": 4
+        },
+        {
+          "emoji": "🍓",
+          "count": 2
+        },
+        {
+          "emoji": "❤",
+          "count": 1
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/31548",
+      "sensitive": true,
+      "spoiler_reason": "Острый холивар 18+ — нажми, чтобы раскрыть",
+      "award_key": "spicy",
+      "award_title": "🍓 Самый клубничный / горячий",
+      "emoji_score": 26
+    },
+    {
+      "id": 37359,
+      "date_str": "02.12.2026 12:41",
+      "snippet": "трансы, идите нахуй. если тпарней просто жалко, и им хочется пожелать психотерапию и принятие себя, то с транс девушками другой разговор. нельзя стирать историю женщин, нельзя участвовать в женском спорте, нельзя ломится в женские простран…",
+      "neanon": null,
+      "reactions_total": 153,
+      "reactions_distinct": 7,
+      "top_emojis": [
+        {
+          "emoji": "❤",
+          "count": 67
+        },
+        {
+          "emoji": "🖕",
+          "count": 27
+        },
+        {
+          "emoji": "❤‍🔥",
+          "count": 22
+        },
+        {
+          "emoji": "💘",
+          "count": 19
+        }
+      ],
+      "link": "https://t.me/IdInahyicF/37359",
+      "sensitive": true,
+      "spoiler_reason": "Острый холивар 18+ — нажми, чтобы раскрыть",
+      "award_key": "hate",
+      "award_title": "👎 Главный хейт / дизлайк",
+      "emoji_score": 37
+    }
+  ]
+}

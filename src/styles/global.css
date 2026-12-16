@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Golos Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: oklch(0.135 0.008 265);
+  --color-surface: oklch(0.185 0.011 265);
+  --color-surface-raised: oklch(0.225 0.014 265);
+  --color-ink: oklch(0.95 0.008 85);
+  --color-muted: oklch(0.67 0.014 265);
+  --color-accent: oklch(0.63 0.23 18);
+  --color-accent-soft: oklch(0.63 0.23 18 / 0.16);
+  --color-lime: oklch(0.84 0.19 128);
+  --color-lime-soft: oklch(0.84 0.19 128 / 0.14);
+  --color-border: oklch(1 0 0 / 0.11);
+  --color-border-strong: oklch(1 0 0 / 0.22);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(60rem 36rem at 85% -8%, oklch(0.63 0.23 18 / 0.12), transparent 65%),
+      radial-gradient(48rem 28rem at -10% 35%, oklch(0.84 0.19 128 / 0.07), transparent 60%);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: oklch(0.98 0 0);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.zine-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.125rem;
+}
+
+.zine-hairline {
+  border-color: var(--color-border);
+}
+
+/* CSS-only 18+ spoiler reveal using native <details> */
+details.spoiler-box > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.spoiler-box > summary::-webkit-details-marker {
+  display: none;
+}
+details.spoiler-box[open] > summary .spoiler-hint-closed {
+  display: none;
+}
+details.spoiler-box:not([open]) > summary .spoiler-hint-open {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-card {
+    transition: opacity 280ms ease-out, transform 280ms ease-out;
+  }
+  @starting-style {
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

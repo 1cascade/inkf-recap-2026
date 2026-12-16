@@ -1,0 +1,140 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { withBase } from '../lib/types';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav: 'home' | 'hall';
+}
+
+const {
+  title,
+  description = 'Итоги 2026 года Telegram-канала «🔞 иди нахуй confession !» (ИНКФ)',
+  activeNav,
+} = Astro.props;
+
+const homeHref = withBase('/');
+const hallHref = withBase('/hall');
+const avatarWinter = withBase('/avatars/winter.jpg');
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#14141b" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href={avatarWinter} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline src="https://telegram.org/js/telegram-web-app.js"></script>
+    <ClientRouter />
+  </head>
+  <body class="text-[var(--color-ink)] antialiased selection:bg-[var(--color-accent)]">
+    <header
+      transition:name="inkf-nav"
+      class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[oklch(0.135_0.008_265_/_0.88)] backdrop-blur-md"
+    >
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <a href={homeHref} class="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded-lg">
+          <img
+            src={avatarWinter}
+            alt="Аватарка ИНКФ 2026"
+            width="34"
+            height="34"
+            class="h-8.5 w-8.5 rounded-full border border-[var(--color-border-strong)] object-cover"
+          />
+          <div class="leading-tight">
+            <span class="font-display block text-xs font-extrabold tracking-tight text-[var(--color-ink)] sm:text-sm">
+              ИНКФ · 2026
+            </span>
+            <span class="font-mono-num block text-[10px] text-[var(--color-muted)]">
+              @IdInahyicF
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Навигация по итогам" class="flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] p-1">
+          <a
+            href={homeHref}
+            aria-current={activeNav === 'home' ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-150',
+              activeNav === 'home'
+                ? 'bg-[var(--color-accent)] text-white'
+                : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
+            ]}
+          >
+            Итоги
+          </a>
+          <a
+            href={hallHref}
+            aria-current={activeNav === 'hall' ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-150',
+              activeNav === 'hall'
+                ? 'bg-[var(--color-accent)] text-white'
+                : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
+            ]}
+          >
+            Зал славы
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 pb-20 pt-5 sm:px-6 sm:pt-8">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-8 text-center text-xs text-[var(--color-muted)]">
+      <div class="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4">
+        <p class="font-mono-num">
+          🔞 иди нахуй confession ! · 01.01.2026 — 15.12.2026 · 5 328 чистых тейков
+        </p>
+        <p class="text-[11px] opacity-80">
+          Отсеяно 413 ВП и репостов · Собрано специально к Новому 2027 году
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      function initTelegramMiniApp() {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+          try {
+            tg.ready();
+            tg.expand();
+            if (tg.setHeaderColor) tg.setHeaderColor('#14141b');
+            if (tg.setBackgroundColor) tg.setBackgroundColor('#14141b');
+          } catch {}
+        }
+
+        document.querySelectorAll('a[data-tg-link]').forEach((el) => {
+          if (el.dataset.tgBound) return;
+          el.dataset.tgBound = '1';
+          el.addEventListener('click', (e) => {
+            const url = el.getAttribute('href');
+            const webApp = window.Telegram && window.Telegram.WebApp;
+            if (url && webApp && webApp.openTelegramLink && url.startsWith('https://t.me/')) {
+              e.preventDefault();
+              webApp.openTelegramLink(url);
+            }
+          });
+        });
+      }
+
+      document.addEventListener('astro:page-load', initTelegramMiniApp);
+    </script>
+  </body>
+</html>

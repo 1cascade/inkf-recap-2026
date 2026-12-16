@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TakeCard from '../components/TakeCard.astro';
+import rawData from '../data/recap2026.json';
+import type { RecapData } from '../lib/types';
+import { withBase } from '../lib/types';
+
+const data = rawData as RecapData;
+const f = data.featured;
+const homeHref = withBase('/');
+---
+
+<BaseLayout title="Зал славы 2026 · ИНКФ" activeNav="hall">
+  <section class="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-border)] pb-6">
+    <div>
+      <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[var(--color-lime)]">
+        Архив номинаций · 01.01 — 15.12.2026
+      </p>
+      <h1 class="font-display mt-2 text-[clamp(1.85rem,6vw,3.1rem)] font-black leading-[1.02] tracking-[-0.03em]">
+        Зал славы ИНКФ
+      </h1>
+      <p class="mt-2 max-w-xl text-sm text-[var(--color-muted)]">
+        Самые громкие, полярные, ночные и легендарные тейки года. Острые и тяжёлые посты скрыты под кликабельным 18+-спойлером.
+      </p>
+    </div>
+
+    <a
+      href={homeHref}
+      class="font-mono-num rounded-xl border border-[var(--color-border-strong)] px-4 py-2.5 text-xs font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
+    >
+      ← К сторис и статистике
+    </a>
+  </section>
+
+  <!-- Спецноминации Элвоя -->
+  {data.elvoy.awards.length > 0 && (
+    <section aria-labelledby="elvoy-heading" class="mt-8">
+      <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
+        Выбор бота-комментатора
+      </p>
+      <h2 id="elvoy-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+        Спецпремии Элвоя
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        {data.elvoy.awards.map((aw) =>
+          aw.take ? (
+            <TakeCard badge={`🏆 ${aw.title}`} take={aw.take} comment={aw.comment} />
+          ) : null
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- Главные метрики года -->
+  <section aria-labelledby="metrics-heading" class="mt-10">
+    <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-lime)]">
+      Отобрано по метрикам канала
+    </p>
+    <h2 id="metrics-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+      Рекордсмены 2026 года
+    </h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {f.top_reaction && (
+        <TakeCard badge="🔥 Топ реакций года" take={f.top_reaction} />
+      )}
+      {f.most_controversial && (
+        <TakeCard
+          badge="🎭 Самый полярный тейк"
+          take={f.most_controversial}
+          extraMeta={`${f.most_controversial.reactions_distinct} разных эмодзи`}
+        />
+      )}
+      {f.sharpest_short && (
+        <TakeCard badge="💣 Короткий легендарный выстрел" take={f.sharpest_short} />
+      )}
+      {f.night_owl && (
+        <TakeCard badge="🌙 Ночной шизотейк (01:00–05:00)" take={f.night_owl} />
+      )}
+      {f.angriest_rant && (
+        <TakeCard badge="🤬 Простыня и крик души года" take={f.angriest_rant} />
+      )}
+    </div>
+  </section>
+
+  <!-- Все 6 эмодзи-номинаций списком -->
+  {data.emoji_awards.length > 0 && (
+    <section aria-labelledby="emoji-all-heading" class="mt-10">
+      <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
+        По характеру реакций
+      </p>
+      <h2 id="emoji-all-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+        Эмодзи-номинации 2026
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {data.emoji_awards.map((aw) => (
+          <TakeCard
+            badge={aw.award_title ?? 'Эмодзи-номинация'}
+            take={aw}
+            extraMeta={aw.emoji_score ? `профильных: ${aw.emoji_score}` : undefined}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

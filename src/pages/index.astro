@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Leaderboards from '../components/Leaderboards.astro';
+import SeasonAvatars from '../components/SeasonAvatars.astro';
+import TakeCard from '../components/TakeCard.astro';
+import RecapExplorer from '../components/islands/RecapExplorer';
+import WrappedStories from '../components/islands/WrappedStories';
+import rawData from '../data/recap2026.json';
+import type { RecapData } from '../lib/types';
+import { fmtNum, withBase } from '../lib/types';
+
+const data = rawData as RecapData;
+const s = data.stats;
+const hallHref = withBase('/hall');
+---
+
+<BaseLayout title="ИНКФ · Итоги 2026 года" activeNav="home">
+  <!-- Интерактивный Stories-плеер (above the fold) -->
+  <WrappedStories client:load data={data} baseUrl={import.meta.env.BASE_URL} />
+
+  <!-- Полный дашборд -->
+  <section id="dashboard" aria-labelledby="kpi-heading" class="mt-10 scroll-mt-20">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent)]">
+          Полная сводка года
+        </p>
+        <h2 id="kpi-heading" class="font-display mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
+          ИНКФ в цифрах
+        </h2>
+      </div>
+      <a
+        href={data.channel.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tg-link
+        class="font-mono-num text-xs text-[var(--color-lime)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-ink)]"
+      >
+        Открыть канал @IdInahyicF ↗
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="zine-card p-4">
+        <span class="font-mono-num text-[10px] uppercase tracking-wider text-[var(--color-muted)]">Чистых тейков</span>
+        <p class="font-display mt-1.5 text-2xl font-black text-[var(--color-ink)] sm:text-3xl">
+          {fmtNum(s.total_posts)}
+        </p>
+        <span class="font-mono-num mt-1 block text-[11px] text-[var(--color-muted)]">
+          −{s.skipped_ads_count} ВП и рекламы
+        </span>
+      </div>
+
+      <div class="zine-card p-4">
+        <span class="font-mono-num text-[10px] uppercase tracking-wider text-[var(--color-muted)]">Посылов «нахуй»</span>
+        <p class="font-display mt-1.5 text-2xl font-black text-[var(--color-accent)] sm:text-3xl">
+          {fmtNum(s.total_nahuy)}
+        </p>
+        <span class="font-mono-num mt-1 block text-[11px] text-[var(--color-muted)]">
+          {fmtNum(s.total_words)} слов всего
+        </span>
+      </div>
+
+      <div class="zine-card p-4">
+        <span class="font-mono-num text-[10px] uppercase tracking-wider text-[var(--color-muted)]">Реакций за год</span>
+        <p class="font-display mt-1.5 text-2xl font-black text-[var(--color-lime)] sm:text-3xl">
+          {fmtNum(s.total_reactions)}
+        </p>
+        <span class="font-mono-num mt-1 block text-[11px] text-[var(--color-muted)]">
+          {s.top_emojis.slice(0, 3).map((e) => e.emoji).join(' ')} в топе
+        </span>
+      </div>
+
+      <div class="zine-card p-4">
+        <span class="font-mono-num text-[10px] uppercase tracking-wider text-[var(--color-muted)]">Рекордный день</span>
+        <p class="font-display mt-1.5 text-xl font-black text-[var(--color-ink)] sm:text-2xl">
+          {s.busiest_day.date.slice(0, 5)}
+        </p>
+        <span class="font-mono-num mt-1 block text-[11px] text-[var(--color-muted)]">
+          {s.busiest_day.count} постов · пик {s.busiest_month.name}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 сезонные аватарки ИНКФ -->
+  <SeasonAvatars seasons={data.seasons} />
+
+  <!-- Интерактивные графики и 6 эмодзи-номинаций -->
+  <RecapExplorer client:visible stats={s} emojiAwards={data.emoji_awards} />
+
+  <!-- Рейтинги: Неаноны, Админы, Анонимность, Кого посылали, Слова года -->
+  <Leaderboards stats={s} />
+
+  <!-- Хроника: первый и последний тейк года + переход в Зал славы -->
+  <section aria-labelledby="chronicle-heading" class="mt-10">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent)]">
+          Начало и финал 2026
+        </p>
+        <h2 id="chronicle-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+          Хроника года
+        </h2>
+      </div>
+      <a
+        href={hallHref}
+        class="font-display rounded-xl border border-[var(--color-lime)] bg-[var(--color-lime-soft)] px-4 py-2 text-xs font-extrabold text-[var(--color-lime)] transition-colors hover:bg-[var(--color-lime)] hover:text-[var(--color-bg)]"
+      >
+        Все номинации в Зале славы →
+      </a>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {data.featured.first_take && (
+        <TakeCard badge="🍾 Первый тейк 2026" take={data.featured.first_take} />
+      )}
+      {data.featured.last_take && (
+        <TakeCard badge="🎬 Свежий финал 2026" take={data.featured.last_take} />
+      )}
+    </div>
+  </section>
+</BaseLayout>
