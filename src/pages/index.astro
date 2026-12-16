@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import Leaderboards from '../components/Leaderboards.astro';
 import SeasonAvatars from '../components/SeasonAvatars.astro';
 import TakeCard from '../components/TakeCard.astro';
@@ -22,8 +23,9 @@ const hallHref = withBase('/hall');
   <section id="dashboard" aria-labelledby="kpi-heading" class="mt-10 scroll-mt-20">
     <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">
-          Полная сводка года
+        <p class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">
+          <Icon name="flame" size={13} />
+          <span>Полная сводка года</span>
         </p>
         <h2 id="kpi-heading" class="font-display mt-1 text-xl font-black tracking-tight sm:text-2xl">
           ИНКФ в цифрах
@@ -34,9 +36,10 @@ const hallHref = withBase('/hall');
         target="_blank"
         rel="noopener noreferrer"
         data-tg-link
-        class="btn-fx btn-ghost font-mono-num rounded-xl px-3.5 py-1.5 text-xs font-bold"
+        class="btn-fx btn-ghost font-mono-num inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold"
       >
-        Открыть @IdInahyicF ↗
+        <span>Открыть @IdInahyicF</span>
+        <Icon name="external" size={12} />
       </a>
     </div>
 
@@ -67,7 +70,7 @@ const hallHref = withBase('/hall');
           {fmtNum(s.total_reactions)}
         </p>
         <span class="font-mono-num mt-1 block text-[11px] font-bold text-[var(--color-muted)]">
-          {s.top_emojis.slice(0, 3).map((e) => e.emoji).join(' ')} в топе
+          {s.all_emojis.length} разных эмодзи
         </span>
       </div>
 
@@ -86,37 +89,40 @@ const hallHref = withBase('/hall');
   <!-- 4 сезонные аватарки ИНКФ -->
   <SeasonAvatars seasons={data.seasons} />
 
-  <!-- Интерактивные графики и 6 уникальных эмодзи-номинаций -->
+  <!-- Интерактивные графики, все 72 реакции ТГК и 6 эмодзи-номинаций -->
   <RecapExplorer client:visible stats={s} emojiAwards={data.emoji_awards} />
 
   <!-- Подиум Неанонов, Топ Админов, Чёрный список, Слова года -->
   <Leaderboards stats={s} />
 
-  <!-- Хроника: первый и последний тейк года + переход в Зал славы -->
+  <!-- Хроника: первый и последний настоящие тейки 2026 года (с «иди нахуй», без злого дипира) -->
   <section aria-labelledby="chronicle-heading" class="mt-10">
     <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">
-          Начало и финал 2026
+        <p class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">
+          <Icon name="flag" size={13} />
+          <span>Настоящие тейки года</span>
         </p>
         <h2 id="chronicle-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
-          Хроника года
+          Хроника 2026
         </h2>
       </div>
       <a
         href={hallHref}
-        class="btn-fx btn-lime font-display rounded-xl px-4 py-2.5 text-xs font-extrabold"
+        class="btn-fx btn-lime font-display inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold"
       >
-        Все номинации в Зале славы →
+        <Icon name="trophy" size={14} />
+        <span>Все номинации в Зале славы</span>
+        <Icon name="arrow-right" size={13} />
       </a>
     </div>
 
     <div class="grid gap-4 md:grid-cols-2">
       {data.featured.first_take && (
-        <TakeCard badge="🍾 Первый тейк 2026" take={data.featured.first_take} />
+        <TakeCard badge="Первый тейк 2026" icon="sparkles" take={data.featured.first_take} />
       )}
       {data.featured.last_take && (
-        <TakeCard badge="🎬 Свежий финал 2026" take={data.featured.last_take} />
+        <TakeCard badge="Свежий финал 2026" icon="flag" take={data.featured.last_take} />
       )}
     </div>
   </section>

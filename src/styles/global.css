@@ -16,9 +16,9 @@
   --color-lime-soft: oklch(0.85 0.20 128 / 0.16);
   --color-gold: oklch(0.82 0.16 82);
   --color-gold-soft: oklch(0.82 0.16 82 / 0.16);
-  --color-cyan: oklch(0.78 0.15 205);
   --color-border: oklch(1 0 0 / 0.11);
   --color-border-strong: oklch(1 0 0 / 0.24);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -64,35 +64,39 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
-  transition: border-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+  transition:
+    border-color 280ms var(--ease-silk),
+    transform 340ms var(--ease-silk),
+    box-shadow 340ms var(--ease-silk),
+    background-color 280ms var(--ease-silk);
 }
 
 .zine-card-hover:hover {
   border-color: var(--color-border-strong);
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px -24px oklch(0 0 0 / 0.85);
+  transform: translateY(-2.5px);
+  box-shadow: 0 22px 46px -24px oklch(0 0 0 / 0.9);
 }
 
-/* Тактильные кнопки с hover-приколами, сиянием и бликом */
+/* Плавные тактильные кнопки с бликом и пружинным откликом */
 .btn-fx {
   position: relative;
   overflow: hidden;
   cursor: pointer;
   transition:
-    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 200ms ease,
-    border-color 170ms ease,
-    background-color 170ms ease,
-    color 170ms ease;
+    transform 260ms var(--ease-silk),
+    box-shadow 300ms var(--ease-silk),
+    border-color 220ms var(--ease-silk),
+    background-color 220ms var(--ease-silk),
+    color 220ms var(--ease-silk);
 }
 
 .btn-fx::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 20%, oklch(1 0 0 / 0.24) 50%, transparent 80%);
-  transform: translateX(-135%);
-  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(110deg, transparent 22%, oklch(1 0 0 / 0.24) 50%, transparent 78%);
+  transform: translateX(-140%);
+  transition: transform 640ms var(--ease-silk);
   pointer-events: none;
 }
 
@@ -101,11 +105,12 @@
 }
 
 .btn-fx:hover:not(:disabled)::after {
-  transform: translateX(135%);
+  transform: translateX(140%);
 }
 
 .btn-fx:active:not(:disabled) {
   transform: translateY(0) scale(0.96);
+  transition-duration: 90ms;
 }
 
 .btn-fx:focus-visible {
@@ -121,7 +126,7 @@
 
 .btn-primary:hover:not(:disabled) {
   background-color: oklch(0.67 0.25 18);
-  box-shadow: 0 14px 32px -8px oklch(0.63 0.24 18 / 0.85);
+  box-shadow: 0 16px 34px -8px oklch(0.63 0.24 18 / 0.85);
 }
 
 .btn-lime {
@@ -133,7 +138,7 @@
 .btn-lime:hover:not(:disabled) {
   background-color: var(--color-lime);
   color: var(--color-bg);
-  box-shadow: 0 12px 28px -10px oklch(0.85 0.20 128 / 0.65);
+  box-shadow: 0 14px 30px -10px oklch(0.85 0.20 128 / 0.65);
 }
 
 .btn-ghost {
@@ -156,26 +161,35 @@
   border-radius: 9999px;
   border: 1px solid var(--color-border-strong);
   background-color: var(--color-surface-raised);
-  padding: 0.28rem 0.65rem;
+  padding: 0.3rem 0.68rem;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1;
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, background-color 160ms ease;
+  transition:
+    transform 240ms var(--ease-silk),
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
 .reaction-chip:hover {
-  transform: translateY(-1.5px) scale(1.05);
+  transform: translateY(-2px) scale(1.05);
   border-color: var(--color-accent);
   background-color: var(--color-accent-soft);
 }
 
 .reaction-chip-top {
-  border-color: oklch(0.63 0.24 18 / 0.65);
+  border-color: oklch(0.63 0.24 18 / 0.7);
   background-color: var(--color-accent-soft);
   color: var(--color-ink);
 }
 
-/* Прокачанный 18+ спойлер с размытой цитатой, диагональной лентой и мерцающей пеленой */
+.reaction-chip-rare {
+  border-color: oklch(0.85 0.20 128 / 0.5);
+  background-color: var(--color-lime-soft);
+  color: var(--color-ink);
+}
+
+/* Кинетические плавные анимации Wrapped */
 @keyframes spoilerShimmer {
   0% {
     background-position: 0% 0%, 0 0;
@@ -185,10 +199,10 @@
   }
 }
 
-@keyframes slidePopIn {
+@keyframes slideSilkIn {
   0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(16px) scale(0.985);
   }
   100% {
     opacity: 1;
@@ -206,18 +220,19 @@
 }
 
 .story-slide-enter {
-  animation: slidePopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideSilkIn 460ms var(--ease-silk) both;
 }
 
 .story-progress-fill {
   transform-origin: left center;
-  animation: storyProgress 7000ms linear forwards;
+  animation: storyProgress 7200ms linear forwards;
 }
 
 .story-progress-paused {
   animation-play-state: paused;
 }
 
+/* Анимированная 18+ пелена с мягким снятием блюра */
 .spoiler-veil {
   background-image:
     radial-gradient(circle at 20% 30%, oklch(1 0 0 / 0.16) 1px, transparent 1.5px),
@@ -225,11 +240,11 @@
       -45deg,
       oklch(0.63 0.24 18 / 0.16) 0px,
       oklch(0.63 0.24 18 / 0.16) 10px,
-      oklch(0.14 0.01 265 / 0.72) 10px,
-      oklch(0.14 0.01 265 / 0.72) 20px
+      oklch(0.14 0.01 265 / 0.76) 10px,
+      oklch(0.14 0.01 265 / 0.76) 20px
     );
   background-size: 28px 28px, 28px 28px;
-  animation: spoilerShimmer 9s linear infinite;
+  animation: spoilerShimmer 10s linear infinite;
 }
 
 details.censored-spoiler > summary {
@@ -241,10 +256,10 @@ details.censored-spoiler > summary::-webkit-details-marker {
 }
 
 details.censored-spoiler .censored-preview {
-  filter: blur(8px) saturate(0.65);
+  filter: blur(9px) saturate(0.6);
   user-select: none;
   pointer-events: none;
-  transition: filter 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: filter 480ms var(--ease-silk);
 }
 
 details.censored-spoiler[open] .censored-preview {
@@ -253,8 +268,13 @@ details.censored-spoiler[open] .censored-preview {
   pointer-events: auto;
 }
 
+details.censored-spoiler .censored-overlay {
+  transition: opacity 380ms var(--ease-silk), transform 380ms var(--ease-silk);
+}
+
 details.censored-spoiler[open] .censored-overlay {
   opacity: 0;
+  transform: scale(1.03);
   pointer-events: none;
 }
 

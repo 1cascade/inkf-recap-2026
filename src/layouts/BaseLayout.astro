@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { withBase } from '../lib/types';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = 'Итоги 2026 года Telegram-канала «🔞 иди нахуй confession !» (ИНКФ)',
+  description = 'Итоги 2026 года Telegram-канала «иди нахуй confession !» (ИНКФ)',
   activeNav,
 } = Astro.props;
 
@@ -48,14 +49,14 @@ const avatarWinter = withBase('/avatars/winter.jpg');
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <a
           href={homeHref}
-          class="group flex items-center gap-2.5 rounded-xl pr-2 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--color-lime)]"
+          class="group flex items-center gap-2.5 rounded-xl pr-2 transition-transform duration-200 active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--color-lime)]"
         >
           <img
             src={avatarWinter}
             alt="Аватарка ИНКФ 2026"
             width="36"
             height="36"
-            class="h-9 w-9 rounded-full border-2 border-[var(--color-accent)] object-cover transition-transform duration-200 group-hover:rotate-6 group-hover:scale-105"
+            class="h-9 w-9 rounded-full border-2 border-[var(--color-accent)] object-cover transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
           />
           <div class="leading-tight">
             <span class="font-display block text-xs font-extrabold tracking-tight text-[var(--color-ink)] sm:text-sm">
@@ -72,25 +73,27 @@ const avatarWinter = withBase('/avatars/winter.jpg');
             href={homeHref}
             aria-current={activeNav === 'home' ? 'page' : undefined}
             class:list={[
-              'btn-fx rounded-full px-3.5 py-1.5 text-xs font-bold',
+              'btn-fx inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold',
               activeNav === 'home'
                 ? 'bg-[var(--color-accent)] text-white shadow-[0_6px_18px_-6px_oklch(0.63_0.24_18_/_0.75)]'
                 : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-ink)]',
             ]}
           >
-            Итоги
+            <Icon name="sparkles" size={13} />
+            <span>Итоги</span>
           </a>
           <a
             href={hallHref}
             aria-current={activeNav === 'hall' ? 'page' : undefined}
             class:list={[
-              'btn-fx rounded-full px-3.5 py-1.5 text-xs font-bold',
+              'btn-fx inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold',
               activeNav === 'hall'
                 ? 'bg-[var(--color-accent)] text-white shadow-[0_6px_18px_-6px_oklch(0.63_0.24_18_/_0.75)]'
                 : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-ink)]',
             ]}
           >
-            Зал славы
+            <Icon name="trophy" size={13} />
+            <span>Зал славы</span>
           </a>
         </nav>
       </div>
@@ -102,11 +105,12 @@ const avatarWinter = withBase('/avatars/winter.jpg');
 
     <footer class="border-t border-[var(--color-border)] py-8 text-center text-xs text-[var(--color-muted)]">
       <div class="mx-auto flex max-w-5xl flex-col items-center gap-1.5 px-4">
-        <p class="font-mono-num font-bold text-[var(--color-ink)]">
-          🔞 иди нахуй confession ! · 01.01.2026 — 15.12.2026
+        <p class="font-mono-num inline-flex items-center gap-2 font-bold text-[var(--color-ink)]">
+          <Icon name="flame" size={14} class="text-[var(--color-accent)]" />
+          <span>иди нахуй confession ! · 01.01.2026 — 15.12.2026</span>
         </p>
-        <p class="font-medium text-[11px]">
-          5 328 чистых тейков · Отсеяно 413 ВП и репостов · К Новому 2027 году
+        <p class="text-[11px] font-semibold">
+          5 328 чистых тейков · Отсеяно 413 ВП · Премия Злого Дипира 2026 → 2027
         </p>
       </div>
     </footer>

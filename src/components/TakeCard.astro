@@ -1,22 +1,27 @@
 ---
+import type { IconName } from './Icons';
+import Icon from './Icon.astro';
 import type { TakeItem } from '../lib/types';
 
 interface Props {
   badge: string;
+  icon?: IconName;
   take: TakeItem;
   extraMeta?: string;
   comment?: string;
 }
 
-const { badge, take, extraMeta, comment } = Astro.props;
-const emojis = (take.top_emojis ?? []).slice(0, 5);
+const { badge, icon = 'flame', take, extraMeta, comment } = Astro.props;
+const emojis = take.top_emojis ?? [];
+const fullText = take.text || take.snippet;
 ---
 
 <article class="zine-card zine-card-hover flex flex-col justify-between p-4 sm:p-5">
   <div>
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="font-mono-num rounded-lg border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-accent-soft)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--color-ink)]">
-        {badge}
+      <span class="font-mono-num inline-flex items-center gap-1.5 rounded-lg border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-accent-soft)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--color-ink)]">
+        <Icon name={icon} size={13} class="text-[var(--color-accent)]" />
+        <span>{badge}</span>
       </span>
       <span class="font-mono-num text-[11px] font-bold text-[var(--color-muted)]">
         {take.date_str}
@@ -26,50 +31,54 @@ const emojis = (take.top_emojis ?? []).slice(0, 5);
     {take.sensitive ? (
       <details class="censored-spoiler group mt-4">
         <summary class="relative block overflow-hidden rounded-xl border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-surface-raised)] p-4">
-          <blockquote class="censored-preview border-l-2 border-[var(--color-accent)] pl-3.5 text-sm font-medium leading-relaxed text-[var(--color-ink)] whitespace-pre-line sm:text-[15px]">
-            {take.snippet}
+          <blockquote class="censored-preview break-words border-l-[3px] border-[var(--color-accent)] pl-3.5 text-sm font-semibold leading-relaxed text-[var(--color-ink)] whitespace-pre-line sm:text-[15px]">
+            {fullText}
           </blockquote>
 
-          <div class="censored-overlay spoiler-veil absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-4 text-center backdrop-blur-[3px] transition-opacity duration-300">
+          <div class="censored-overlay spoiler-veil absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-4 text-center backdrop-blur-[3px]">
             <span class="font-display inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[10px] font-black tracking-wider text-white shadow-lg">
-              🔞 CENSORED · 18+
+              <Icon name="shield-alert" size={13} />
+              <span>CENSORED · 18+</span>
             </span>
-            <p class="max-w-xs text-xs font-bold text-[var(--color-ink)] drop-shadow">
+            <p class="max-w-xs text-xs font-bold text-white drop-shadow">
               {take.spoiler_reason ?? 'Острый контент — нажми, чтобы снять цензуру'}
             </p>
-            <span class="btn-fx btn-lime font-mono-num rounded-full px-3.5 py-1.5 text-[11px] font-bold">
-              👁 Снять спойлер
+            <span class="btn-fx btn-lime font-mono-num inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold">
+              <Icon name="eye" size={13} />
+              <span>Снять спойлер</span>
             </span>
           </div>
 
           <div class="censored-close-bar mt-3 flex justify-end">
-            <span class="font-mono-num rounded-md bg-[var(--color-surface)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-              🙈 Скрыть обратно
+            <span class="font-mono-num inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-surface)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-muted)] hover:text-[var(--color-ink)]">
+              <Icon name="eye-off" size={12} />
+              <span>Скрыть обратно</span>
             </span>
           </div>
         </summary>
       </details>
     ) : (
-      <blockquote class="mt-4 rounded-xl border-l-[3px] border-[var(--color-accent)] bg-[var(--color-surface-raised)] px-4 py-3.5 text-sm font-medium leading-relaxed text-[var(--color-ink)] whitespace-pre-line sm:text-[15px]">
-        {take.snippet}
+      <blockquote class="mt-4 break-words rounded-xl border-l-[3px] border-[var(--color-accent)] bg-[var(--color-surface-raised)] px-4 py-3.5 text-sm font-semibold leading-relaxed text-[var(--color-ink)] whitespace-pre-line sm:text-[15px]">
+        {fullText}
       </blockquote>
     )}
 
     {comment && (
-      <p class="mt-3 rounded-xl border border-[oklch(0.85_0.20_128_/_0.35)] bg-[var(--color-lime-soft)] px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-[var(--color-ink)]">
-        <span class="font-display text-[11px] font-extrabold text-[var(--color-lime)]">ЭЛВОЙ: </span>
+      <p class="mt-3 rounded-xl border border-[oklch(0.85_0.20_128_/_0.35)] bg-[var(--color-lime-soft)] px-3.5 py-2.5 text-xs font-bold leading-relaxed text-[var(--color-ink)]">
+        <span class="font-display text-[11px] font-black text-[var(--color-lime)]">ЗЛОЙ ДИПИР: </span>
         {comment}
       </p>
     )}
   </div>
 
-  <!-- Красиво разделённые реакции чипами + кнопка в Telegram -->
+  <!-- Все реакции поста разделёнными Telegram-чипами + ссылка -->
   <div class="mt-4 space-y-3 border-t border-[var(--color-border)] pt-3.5">
     {(emojis.length > 0 || take.reactions_total > 0 || extraMeta) && (
       <div class="flex flex-wrap items-center gap-1.5" aria-label="Реакции на пост">
         {take.reactions_total > 0 && (
-          <span class="font-mono-num inline-flex items-center gap-1 rounded-full bg-[var(--color-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-lime)] border border-[oklch(0.85_0.20_128_/_0.35)]">
-            ⚡ {take.reactions_total}
+          <span class="font-mono-num inline-flex items-center gap-1 rounded-full border border-[oklch(0.85_0.20_128_/_0.35)] bg-[var(--color-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--color-lime)]">
+            <Icon name="zap" size={11} />
+            <span>{take.reactions_total}</span>
           </span>
         )}
         {emojis.map((e, i) => (
@@ -87,8 +96,9 @@ const emojis = (take.top_emojis ?? []).slice(0, 5);
     )}
 
     <div class="flex items-center justify-between gap-2">
-      <span class="font-mono-num text-[11px] font-semibold text-[var(--color-muted)]">
-        {take.neanon ? `🎭 ${take.neanon}` : `ID #${take.id}`}
+      <span class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-muted)]">
+        <Icon name={take.neanon ? 'mask' : 'flag'} size={12} />
+        <span>{take.neanon ? take.neanon : `Пост #${take.id}`}</span>
       </span>
 
       {take.link && (
@@ -99,7 +109,8 @@ const emojis = (take.top_emojis ?? []).slice(0, 5);
           data-tg-link
           class="btn-fx btn-ghost font-mono-num inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold"
         >
-          Открыть в Telegram ↗
+          <span>В Telegram</span>
+          <Icon name="external" size={12} />
         </a>
       )}
     </div>

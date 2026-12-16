@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import TakeCard from '../components/TakeCard.astro';
 import rawData from '../data/recap2026.json';
 import type { RecapData } from '../lib/types';
@@ -11,7 +12,7 @@ const homeHref = withBase('/');
 const podiumArt = withBase('/art/wrapped-podium.jpg');
 ---
 
-<BaseLayout title="Зал славы 2026 · ИНКФ Wrapped" activeNav="hall">
+<BaseLayout title="Зал славы 2026 · Премия Злого Дипира" activeNav="hall">
   <!-- Баннер Зала славы с Nano Banana артом -->
   <section class="relative overflow-hidden rounded-[1.5rem] border border-[var(--color-border-strong)] p-6 sm:p-8">
     <img
@@ -27,39 +28,42 @@ const podiumArt = withBase('/art/wrapped-podium.jpg');
     />
     <div class="relative z-10 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-lime)]">
-          Архив номинаций · 01.01 — 15.12.2026
+        <p class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-lime)]">
+          <Icon name="trophy" size={13} />
+          <span>Премия Злого Дипира · 01.01 — 15.12.2026</span>
         </p>
         <h1 class="font-display mt-2 text-[clamp(1.9rem,6vw,3.2rem)] font-black leading-[1.0] tracking-[-0.03em] text-white">
           Зал славы ИНКФ
         </h1>
-        <p class="mt-2.5 max-w-xl text-sm font-semibold text-[var(--color-ink)]">
-          Все главные тейки года без дублей. Жёсткие и тяжёлые посты скрыты под анимированным 18+-спойлером — снимай по желанию.
+        <p class="mt-2.5 max-w-xl text-sm font-bold text-[var(--color-ink)]">
+          Все главные тейки года целиком, без сокращений и дублей. Жёсткие и тяжёлые посты скрыты под анимированным 18+-спойлером.
         </p>
       </div>
 
       <a
         href={homeHref}
-        class="btn-fx btn-ghost font-mono-num rounded-xl px-4 py-2.5 text-xs font-bold backdrop-blur-sm"
+        class="btn-fx btn-ghost font-mono-num inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold backdrop-blur-sm"
       >
-        ← К сторис и статистике
+        <Icon name="arrow-left" size={13} />
+        <span>К сторис и статистике</span>
       </a>
     </div>
   </section>
 
-  <!-- Спецноминации Элвоя -->
-  {data.elvoy.awards.length > 0 && (
-    <section aria-labelledby="elvoy-heading" class="mt-8">
-      <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
-        Выбор бота-комментатора
+  <!-- Спецпремии Злого Дипира -->
+  {data.dipir.awards.length > 0 && (
+    <section aria-labelledby="dipir-heading" class="mt-8">
+      <p class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+        <Icon name="crown" size={13} />
+        <span>Спецноминации от Злого Дипира</span>
       </p>
-      <h2 id="elvoy-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
-        Спецпремии Элвоя
+      <h2 id="dipir-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
+        Премия Злого Дипира
       </h2>
-      <div class="mt-4 grid gap-4 md:grid-cols-3">
-        {data.elvoy.awards.map((aw) =>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {data.dipir.awards.map((aw) =>
           aw.take ? (
-            <TakeCard badge={`🏆 ${aw.title}`} take={aw.take} comment={aw.comment} />
+            <TakeCard badge={aw.title} icon="trophy" take={aw.take} comment={aw.comment} />
           ) : null
         )}
       </div>
@@ -68,31 +72,33 @@ const podiumArt = withBase('/art/wrapped-podium.jpg');
 
   <!-- Главные метрики года -->
   <section aria-labelledby="metrics-heading" class="mt-10">
-    <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-lime)]">
-      Отобрано по метрикам канала
+    <p class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-lime)]">
+      <Icon name="zap" size={13} />
+      <span>Отобрано по метрикам канала</span>
     </p>
     <h2 id="metrics-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
       Рекордсмены 2026 года
     </h2>
     <div class="mt-4 grid gap-4 md:grid-cols-2">
       {f.top_reaction && (
-        <TakeCard badge="🔥 Топ реакций года" take={f.top_reaction} />
+        <TakeCard badge="Топ реакций года" icon="flame" take={f.top_reaction} />
       )}
       {f.most_controversial && (
         <TakeCard
-          badge="🎭 Самый полярный тейк"
+          badge="Самый полярный тейк"
+          icon="sparkles"
           take={f.most_controversial}
           extraMeta={`${f.most_controversial.reactions_distinct} разных эмодзи`}
         />
       )}
       {f.sharpest_short && (
-        <TakeCard badge="💣 Короткий легендарный выстрел" take={f.sharpest_short} />
+        <TakeCard badge="Короткий легендарный выстрел" icon="zap" take={f.sharpest_short} />
       )}
       {f.night_owl && (
-        <TakeCard badge="🌙 Ночной шизотейк (01:00–05:00)" take={f.night_owl} />
+        <TakeCard badge="Ночной шизотейк (01:00–05:00)" icon="moon" take={f.night_owl} />
       )}
       {f.angriest_rant && (
-        <TakeCard badge="🤬 Простыня и крик души года" take={f.angriest_rant} />
+        <TakeCard badge="Простыня и крик души года" icon="flame" take={f.angriest_rant} />
       )}
     </div>
   </section>
@@ -100,8 +106,9 @@ const podiumArt = withBase('/art/wrapped-podium.jpg');
   <!-- Все 6 уникальных эмодзи-номинаций -->
   {data.emoji_awards.length > 0 && (
     <section aria-labelledby="emoji-all-heading" class="mt-10">
-      <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
-        По чистоте реакций · без повторов
+      <p class="font-mono-num inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+        <Icon name="trophy" size={13} />
+        <span>По чистоте реакций · без повторов</span>
       </p>
       <h2 id="emoji-all-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
         Эмодзи-номинации 2026
@@ -110,6 +117,7 @@ const podiumArt = withBase('/art/wrapped-podium.jpg');
         {data.emoji_awards.map((aw) => (
           <TakeCard
             badge={aw.award_title ?? 'Эмодзи-номинация'}
+            icon="sparkles"
             take={aw}
             extraMeta={aw.emoji_score ? `профильных: ${aw.emoji_score}` : undefined}
           />

@@ -6,6 +6,7 @@ export interface EmojiCount {
 export interface TakeItem {
   id: number;
   date_str: string;
+  text: string;
   snippet: string;
   neanon?: string | null;
   reactions_total: number;
@@ -28,7 +29,7 @@ export interface SeasonItem {
   caption: string;
 }
 
-export interface ElvoyAward {
+export interface DipirAward {
   title: string;
   comment: string;
   take?: TakeItem | null;
@@ -76,14 +77,15 @@ export interface RecapData {
     last_post_date: string;
     top_words: { word: string; count: number }[];
     top_emojis: EmojiCount[];
+    all_emojis: EmojiCount[];
     top_neanons: { name: string; count: number }[];
     top_admins: { name: string; count: number }[];
     top_nahuy_targets: { target: string; count: number }[];
   };
-  elvoy: {
+  dipir: {
     intro: string;
     outro: string;
-    awards: ElvoyAward[];
+    awards: DipirAward[];
   };
   featured: {
     top_reaction: TakeItem | null;
