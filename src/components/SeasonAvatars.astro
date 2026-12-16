@@ -12,43 +12,43 @@ const { seasons } = Astro.props;
 <section aria-labelledby="seasons-heading" class="mt-10">
   <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
     <div>
-      <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[var(--color-lime)]">
+      <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-lime)]">
         Эволюция лица канала
       </p>
-      <h2 id="seasons-heading" class="font-display mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
+      <h2 id="seasons-heading" class="font-display mt-1 text-xl font-black tracking-tight sm:text-2xl">
         4 сезона аватарок ИНКФ
       </h2>
     </div>
-    <span class="font-mono-num rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs text-[var(--color-muted)]">
+    <span class="font-mono-num rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-1 text-xs font-bold text-[var(--color-ink)]">
       3 смены за 2026 год
     </span>
   </div>
 
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
     {seasons.map((season, index) => (
-      <article class="zine-card reveal-card group overflow-hidden">
+      <article class="zine-card zine-card-hover group overflow-hidden">
         <div class="relative aspect-square overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-surface-raised)]">
           <img
             src={withBase(`/${season.avatar}`)}
             alt={`Аватарка ИНКФ — ${season.title}`}
             loading={index < 2 ? 'eager' : 'lazy'}
             decoding="async"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
-          <span class="font-mono-num absolute left-2.5 top-2.5 rounded-md bg-[oklch(0.13_0.01_265_/_0.82)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-ink)] backdrop-blur-sm">
+          <span class="font-mono-num absolute left-2.5 top-2.5 rounded-lg border border-[var(--color-border-strong)] bg-[oklch(0.12_0.01_265_/_0.84)] px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
             {season.date}
           </span>
         </div>
-        <div class="p-3">
+        <div class="p-3.5">
           <div class="flex items-center justify-between gap-1">
-            <span class="font-display text-xs font-bold text-[var(--color-ink)]">
+            <span class="font-display text-xs font-extrabold text-[var(--color-ink)]">
               {season.label}
             </span>
-            <span class="font-mono-num text-[10px] text-[var(--color-accent)]">
+            <span class="font-mono-num text-[10px] font-black text-[var(--color-accent)]">
               0{index + 1}
             </span>
           </div>
-          <p class="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
+          <p class="mt-1.5 text-xs font-medium leading-relaxed text-[var(--color-muted)]">
             {season.caption}
           </p>
         </div>

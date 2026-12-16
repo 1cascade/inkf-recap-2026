@@ -8,37 +8,52 @@ import { withBase } from '../lib/types';
 const data = rawData as RecapData;
 const f = data.featured;
 const homeHref = withBase('/');
+const podiumArt = withBase('/art/wrapped-podium.jpg');
 ---
 
-<BaseLayout title="Зал славы 2026 · ИНКФ" activeNav="hall">
-  <section class="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-border)] pb-6">
-    <div>
-      <p class="font-mono-num text-[11px] uppercase tracking-[0.18em] text-[var(--color-lime)]">
-        Архив номинаций · 01.01 — 15.12.2026
-      </p>
-      <h1 class="font-display mt-2 text-[clamp(1.85rem,6vw,3.1rem)] font-black leading-[1.02] tracking-[-0.03em]">
-        Зал славы ИНКФ
-      </h1>
-      <p class="mt-2 max-w-xl text-sm text-[var(--color-muted)]">
-        Самые громкие, полярные, ночные и легендарные тейки года. Острые и тяжёлые посты скрыты под кликабельным 18+-спойлером.
-      </p>
-    </div>
+<BaseLayout title="Зал славы 2026 · ИНКФ Wrapped" activeNav="hall">
+  <!-- Баннер Зала славы с Nano Banana артом -->
+  <section class="relative overflow-hidden rounded-[1.5rem] border border-[var(--color-border-strong)] p-6 sm:p-8">
+    <img
+      src={podiumArt}
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-75"
+    />
+    <div
+      class="pointer-events-none absolute inset-0"
+      aria-hidden="true"
+      style="background: linear-gradient(110deg, oklch(0.11 0.01 265 / 0.90) 15%, oklch(0.11 0.01 265 / 0.65) 100%);"
+    />
+    <div class="relative z-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-lime)]">
+          Архив номинаций · 01.01 — 15.12.2026
+        </p>
+        <h1 class="font-display mt-2 text-[clamp(1.9rem,6vw,3.2rem)] font-black leading-[1.0] tracking-[-0.03em] text-white">
+          Зал славы ИНКФ
+        </h1>
+        <p class="mt-2.5 max-w-xl text-sm font-semibold text-[var(--color-ink)]">
+          Все главные тейки года без дублей. Жёсткие и тяжёлые посты скрыты под анимированным 18+-спойлером — снимай по желанию.
+        </p>
+      </div>
 
-    <a
-      href={homeHref}
-      class="font-mono-num rounded-xl border border-[var(--color-border-strong)] px-4 py-2.5 text-xs font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)]"
-    >
-      ← К сторис и статистике
-    </a>
+      <a
+        href={homeHref}
+        class="btn-fx btn-ghost font-mono-num rounded-xl px-4 py-2.5 text-xs font-bold backdrop-blur-sm"
+      >
+        ← К сторис и статистике
+      </a>
+    </div>
   </section>
 
   <!-- Спецноминации Элвоя -->
   {data.elvoy.awards.length > 0 && (
     <section aria-labelledby="elvoy-heading" class="mt-8">
-      <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
+      <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
         Выбор бота-комментатора
       </p>
-      <h2 id="elvoy-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+      <h2 id="elvoy-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
         Спецпремии Элвоя
       </h2>
       <div class="mt-4 grid gap-4 md:grid-cols-3">
@@ -53,10 +68,10 @@ const homeHref = withBase('/');
 
   <!-- Главные метрики года -->
   <section aria-labelledby="metrics-heading" class="mt-10">
-    <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-lime)]">
+    <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-lime)]">
       Отобрано по метрикам канала
     </p>
-    <h2 id="metrics-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+    <h2 id="metrics-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
       Рекордсмены 2026 года
     </h2>
     <div class="mt-4 grid gap-4 md:grid-cols-2">
@@ -82,13 +97,13 @@ const homeHref = withBase('/');
     </div>
   </section>
 
-  <!-- Все 6 эмодзи-номинаций списком -->
+  <!-- Все 6 уникальных эмодзи-номинаций -->
   {data.emoji_awards.length > 0 && (
     <section aria-labelledby="emoji-all-heading" class="mt-10">
-      <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
-        По характеру реакций
+      <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+        По чистоте реакций · без повторов
       </p>
-      <h2 id="emoji-all-heading" class="font-display mt-1 text-xl font-extrabold sm:text-2xl">
+      <h2 id="emoji-all-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
         Эмодзи-номинации 2026
       </h2>
       <div class="mt-4 grid gap-4 md:grid-cols-2">

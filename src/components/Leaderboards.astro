@@ -7,62 +7,102 @@ interface Props {
 }
 
 const { stats } = Astro.props;
-const maxNeanon = stats.top_neanons[0]?.count ?? 1;
+const topNeanons = stats.top_neanons.slice(0, 10);
+const podium = [topNeanons[1], topNeanons[0], topNeanons[2]].filter(Boolean);
+const restNeanons = topNeanons.slice(3);
+const maxNeanon = topNeanons[0]?.count ?? 1;
 const maxAdmin = stats.top_admins[0]?.count ?? 1;
+const maxTarget = stats.top_nahuy_targets[0]?.count ?? 1;
 const neanonPct = Number((100 - stats.anon_ratio_pct).toFixed(1));
-const medals = ['01', '02', '03', '04', '05', '06', '07', '08'];
+const adminRoles = ['Главный голос', 'Второй пилот', 'Зам по базам', 'Ночной дозор', 'Спецагент', 'Резидент'];
 ---
 
-<section aria-labelledby="people-heading" class="mt-10 grid gap-5 lg:grid-cols-2">
-  <!-- Топ Неанонов -->
-  <div class="zine-card p-5">
-    <div class="flex items-start justify-between gap-3">
+<section aria-labelledby="people-heading" class="mt-10 grid gap-5 lg:grid-cols-12">
+  <!-- Левая большая карточка: Подиум и топ-10 Неанонов -->
+  <div class="zine-card p-5 lg:col-span-7">
+    <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
-          Без масок и стыда
+        <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+          Без масок и анонимки
         </p>
-        <h2 id="people-heading" class="font-display mt-1 text-lg font-extrabold sm:text-xl">
+        <h2 id="people-heading" class="font-display mt-1 text-xl font-black sm:text-2xl">
           Топ неанонов 2026
         </h2>
       </div>
-      <span class="font-mono-num rounded-md bg-[var(--color-surface-raised)] px-2.5 py-1 text-[11px] text-[var(--color-muted)]">
-        {stats.unique_neanons_count} уник.
+      <span class="font-mono-num rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] px-3 py-1 text-xs font-bold text-[var(--color-lime)]">
+        {stats.unique_neanons_count} авторов · {stats.neanon_posts_count} тейков
       </span>
     </div>
 
-    <ol class="mt-4 space-y-2.5">
-      {stats.top_neanons.slice(0, 8).map((item, idx) => {
-        const pct = Math.max(8, Math.round((item.count / maxNeanon) * 100));
+    <!-- Подиум Топ-3 -->
+    {podium.length === 3 && (
+      <div class="mt-5 grid grid-cols-3 items-end gap-2.5 sm:gap-3">
+        <!-- 2 место -->
+        <div class="zine-card-hover flex flex-col items-center rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] p-3 text-center">
+          <span class="font-mono-num rounded-full bg-[oklch(0.75_0.02_265_/_0.2)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-ink)]">
+            🥈 #2
+          </span>
+          <p class="font-display mt-2 w-full truncate text-xs font-extrabold sm:text-sm" title={podium[0].name}>
+            {podium[0].name}
+          </p>
+          <p class="font-mono-num mt-1 text-lg font-black text-[var(--color-ink)]">{podium[0].count}</p>
+          <span class="font-mono-num text-[10px] font-semibold text-[var(--color-muted)]">тейков</span>
+        </div>
+
+        <!-- 1 место (приподнятая карточка с короной) -->
+        <div class="zine-card-hover relative flex flex-col items-center rounded-2xl border-2 border-[var(--color-lime)] bg-[linear-gradient(180deg,oklch(0.85_0.20_128_/_0.18),oklch(0.20_0.015_265))] px-3 py-4 text-center shadow-[0_14px_34px_-14px_oklch(0.85_0.20_128_/_0.45)]">
+          <span class="text-xl leading-none" aria-hidden="true">👑</span>
+          <span class="font-mono-num mt-1 rounded-full bg-[var(--color-lime)] px-2.5 py-0.5 text-[10px] font-black text-[var(--color-bg)]">
+            #1 ЛЕГЕНДА
+          </span>
+          <p class="font-display mt-2 w-full truncate text-sm font-black text-white sm:text-base" title={podium[1].name}>
+            {podium[1].name}
+          </p>
+          <p class="font-display mt-1 text-2xl font-black text-[var(--color-lime)] sm:text-3xl">
+            {podium[1].count}
+          </p>
+          <span class="font-mono-num text-[10px] font-bold text-[var(--color-ink)]">
+            {((podium[1].count / Math.max(stats.neanon_posts_count, 1)) * 100).toFixed(1)}% всех неанонов
+          </span>
+        </div>
+
+        <!-- 3 место -->
+        <div class="zine-card-hover flex flex-col items-center rounded-2xl border border-[oklch(0.63_0.24_18_/_0.5)] bg-[var(--color-surface-raised)] p-3 text-center">
+          <span class="font-mono-num rounded-full bg-[var(--color-accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-accent)]">
+            🥉 #3
+          </span>
+          <p class="font-display mt-2 w-full truncate text-xs font-extrabold sm:text-sm" title={podium[2].name}>
+            {podium[2].name}
+          </p>
+          <p class="font-mono-num mt-1 text-lg font-black text-[var(--color-accent)]">{podium[2].count}</p>
+          <span class="font-mono-num text-[10px] font-semibold text-[var(--color-muted)]">тейков</span>
+        </div>
+      </div>
+    )}
+
+    <!-- Места 4–10 -->
+    <ol class="mt-4 divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-[oklch(0.15_0.01_265)]">
+      {restNeanons.map((item, idx) => {
+        const rank = idx + 4;
+        const pct = Math.max(10, Math.round((item.count / maxNeanon) * 100));
         return (
-          <li class="space-y-1">
-            <div class="flex items-baseline justify-between gap-2 text-sm">
-              <div class="flex min-w-0 items-baseline gap-2.5">
-                <span
-                  class:list={[
-                    'font-mono-num text-xs font-bold',
-                    idx === 0
-                      ? 'text-[var(--color-lime)]'
-                      : idx < 3
-                        ? 'text-[var(--color-accent)]'
-                        : 'text-[var(--color-muted)]',
-                  ]}
-                >
-                  {medals[idx]}
+          <li class="group flex items-center gap-3 px-3.5 py-2.5 transition-colors hover:bg-[var(--color-surface-raised)]">
+            <span class="font-mono-num w-6 text-xs font-bold text-[var(--color-muted)] group-hover:text-[var(--color-lime)]">
+              #{rank}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="truncate text-sm font-bold text-[var(--color-ink)]">{item.name}</span>
+                <span class="font-mono-num shrink-0 text-xs font-bold text-[var(--color-ink)]">
+                  {item.count}
                 </span>
-                <span class="truncate font-semibold text-[var(--color-ink)]">{item.name}</span>
               </div>
-              <span class="font-mono-num shrink-0 text-xs text-[var(--color-muted)]">
-                {item.count} тейк.
-              </span>
-            </div>
-            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-surface-raised)]">
-              <div
-                class:list={[
-                  'h-full rounded-full',
-                  idx === 0 ? 'bg-[var(--color-lime)]' : idx < 3 ? 'bg-[var(--color-accent)]' : 'bg-[oklch(0.55_0.02_265)]',
-                ]}
-                style={`width: ${pct}%`}
-              />
+              <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-surface)]">
+                <div
+                  class="h-full rounded-full bg-[var(--color-accent)] transition-all duration-300 group-hover:bg-[var(--color-lime)]"
+                  style={`width: ${pct}%`}
+                />
+              </div>
             </div>
           </li>
         );
@@ -70,96 +110,125 @@ const medals = ['01', '02', '03', '04', '05', '06', '07', '08'];
     </ol>
 
     <!-- Шкала анонимности -->
-    <div class="mt-5 border-t border-[var(--color-border)] pt-4">
-      <div class="flex items-center justify-between text-xs">
-        <span class="font-semibold text-[var(--color-ink)]">🕵️ Анонимно: {stats.anon_ratio_pct}%</span>
-        <span class="font-semibold text-[var(--color-lime)]">🎭 Неанон: {neanonPct}%</span>
+    <div class="mt-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-3.5">
+      <div class="flex items-center justify-between text-xs font-bold">
+        <span class="text-[var(--color-ink)]">🕵️ Анонимно: {stats.anon_ratio_pct}%</span>
+        <span class="text-[var(--color-lime)]">🎭 Неанон: {neanonPct}%</span>
       </div>
-      <div class="mt-2 flex h-2.5 overflow-hidden rounded-full bg-[var(--color-surface-raised)]">
+      <div class="mt-2 flex h-2.5 overflow-hidden rounded-full bg-[var(--color-bg)]">
         <div class="h-full bg-[var(--color-accent)]" style={`width: ${stats.anon_ratio_pct}%`} />
         <div class="h-full bg-[var(--color-lime)]" style={`width: ${neanonPct}%`} />
       </div>
-      <p class="font-mono-num mt-1.5 text-[11px] text-[var(--color-muted)]">
-        {fmtNum(stats.neanon_posts_count)} подписанных тейков · {fmtNum(stats.continuations_count)} продолжений драм
+      <p class="font-mono-num mt-2 text-[11px] font-semibold text-[var(--color-muted)]">
+        Сиквелов и продолжений драм (со ссылкой на прошлый тейк): <strong class="text-[var(--color-ink)]">{fmtNum(stats.continuations_count)}</strong>
       </p>
     </div>
   </div>
 
-  <!-- Правая колонка: Админы + Кого посылали -->
-  <div class="flex flex-col gap-5">
+  <!-- Правая колонка: Топ админов + Чёрный список -->
+  <div class="flex flex-col gap-5 lg:col-span-5">
     <div class="zine-card p-5">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-lime)]">
-            Помимо бота-предложки ({fmtNum(stats.takes_bot_count)})
+          <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-lime)]">
+            Бот «инкф тейки»: {fmtNum(stats.takes_bot_count)}
           </p>
-          <h3 class="font-display mt-1 text-lg font-extrabold">
-            Голос админов
+          <h3 class="font-display mt-1 text-lg font-black">
+            Топ админов (без ВП)
           </h3>
         </div>
       </div>
 
-      <ul class="mt-4 space-y-2">
+      <div class="mt-4 space-y-2.5">
         {stats.top_admins.slice(0, 6).map((adm, idx) => {
-          const pct = Math.max(8, Math.round((adm.count / maxAdmin) * 100));
+          const pct = Math.max(10, Math.round((adm.count / maxAdmin) * 100));
           return (
-            <li class="flex items-center gap-3 text-sm">
-              <span class="w-36 shrink-0 truncate font-medium text-[var(--color-ink)]">
-                {adm.name}
-              </span>
-              <div class="h-2 flex-1 overflow-hidden rounded-full bg-[var(--color-surface-raised)]">
+            <div class="group rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-2.5 transition-colors hover:border-[var(--color-border-strong)]">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex min-w-0 items-center gap-2">
+                  <span
+                    class:list={[
+                      'font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black',
+                      idx === 0
+                        ? 'bg-[var(--color-accent)] text-white'
+                        : idx === 1
+                          ? 'bg-[var(--color-lime)] text-[var(--color-bg)]'
+                          : 'bg-[var(--color-surface)] text-[var(--color-muted)]',
+                    ]}
+                  >
+                    {idx + 1}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-bold text-[var(--color-ink)]">{adm.name}</p>
+                    <p class="font-mono-num text-[10px] font-semibold text-[var(--color-muted)]">
+                      {adminRoles[idx] ?? 'Админ'}
+                    </p>
+                  </div>
+                </div>
+                <span class="font-mono-num shrink-0 rounded-lg bg-[var(--color-bg)] px-2.5 py-1 text-xs font-black text-[var(--color-ink)]">
+                  {adm.count}
+                </span>
+              </div>
+              <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-bg)]">
                 <div
-                  class:list={[
-                    'h-full rounded-full',
-                    idx === 0 ? 'bg-[var(--color-accent)]' : 'bg-[oklch(0.65_0.06_265)]',
-                  ]}
-                  style={`width: ${pct}%`}
+                  class="h-full rounded-full transition-all duration-300"
+                  style={`width: ${pct}%; background-color: ${idx === 0 ? 'var(--color-accent)' : idx === 1 ? 'var(--color-lime)' : 'oklch(0.65 0.06 265)'}`}
                 />
               </div>
-              <span class="font-mono-num w-10 text-right text-xs text-[var(--color-muted)]">
-                {adm.count}
-              </span>
-            </li>
+            </div>
           );
         })}
-      </ul>
+      </div>
     </div>
 
     <div class="zine-card flex-1 p-5">
-      <p class="font-mono-num text-[11px] uppercase tracking-[0.16em] text-[var(--color-accent)]">
-        Главные враги 2026 года
+      <p class="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+        Чёрный список 2026
       </p>
-      <h3 class="font-display mt-1 text-lg font-extrabold">
+      <h3 class="font-display mt-1 text-lg font-black">
         Кого чаще посылали нахуй
       </h3>
-      <div class="mt-4 flex flex-wrap gap-2">
-        {stats.top_nahuy_targets.slice(0, 10).map((t, idx) => (
-          <span
-            class:list={[
-              'inline-flex items-baseline gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold',
-              idx < 3
-                ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-ink)]'
-                : 'border-[var(--color-border)] bg-[var(--color-surface-raised)] text-[var(--color-ink)]',
-            ]}
-          >
-            <span>{t.target}</span>
-            <span class="font-mono-num text-[11px] text-[var(--color-muted)]">×{t.count}</span>
-          </span>
-        ))}
+
+      <div class="mt-4 space-y-2">
+        {stats.top_nahuy_targets.slice(0, 8).map((t, idx) => {
+          const pct = Math.max(15, Math.round((t.count / maxTarget) * 100));
+          return (
+            <div class="group flex items-center gap-2.5 text-xs">
+              <span class="font-mono-num w-5 font-bold text-[var(--color-muted)]">#{idx + 1}</span>
+              <span class="w-28 shrink-0 truncate font-bold text-[var(--color-ink)] group-hover:text-[var(--color-lime)]">
+                {t.target}
+              </span>
+              <div class="h-2 flex-1 overflow-hidden rounded-full bg-[var(--color-surface-raised)]">
+                <div
+                  class="h-full rounded-full transition-all duration-200"
+                  style={`width: ${pct}%; background-color: ${idx < 3 ? 'var(--color-accent)' : 'oklch(0.60 0.05 265)'}`}
+                />
+              </div>
+              <span class="font-mono-num w-9 text-right font-black text-[var(--color-ink)]">
+                ×{t.count}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       <div class="mt-4 border-t border-[var(--color-border)] pt-3.5">
-        <p class="font-mono-num text-[10px] uppercase tracking-[0.15em] text-[var(--color-muted)]">
+        <p class="font-mono-num text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-lime)]">
           Слова года
         </p>
-        <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-muted)]">
+        <div class="mt-2 flex flex-wrap gap-1.5">
           {stats.top_words.slice(0, 8).map((w, i) => (
-            <span>
-              <strong class="text-[var(--color-ink)]">{w.word}</strong> ({w.count})
-              {i < 7 ? ' · ' : ''}
+            <span
+              class:list={[
+                'reaction-chip font-mono-num',
+                i === 0 && 'reaction-chip-top',
+              ]}
+            >
+              <span>{w.word}</span>
+              <span class="text-[var(--color-muted)]">{w.count}</span>
             </span>
           ))}
-        </p>
+        </div>
       </div>
     </div>
   </div>

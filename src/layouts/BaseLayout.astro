@@ -25,7 +25,7 @@ const avatarWinter = withBase('/avatars/winter.jpg');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#14141b" />
+    <meta name="theme-color" content="#12121a" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/jpeg" href={avatarWinter} />
@@ -33,46 +33,49 @@ const avatarWinter = withBase('/avatars/winter.jpg');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;800;900&display=swap"
       rel="stylesheet"
     />
 
     <script is:inline src="https://telegram.org/js/telegram-web-app.js"></script>
     <ClientRouter />
   </head>
-  <body class="text-[var(--color-ink)] antialiased selection:bg-[var(--color-accent)]">
+  <body class="text-[var(--color-ink)] antialiased">
     <header
       transition:name="inkf-nav"
-      class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[oklch(0.135_0.008_265_/_0.88)] backdrop-blur-md"
+      class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[oklch(0.125_0.009_265_/_0.88)] backdrop-blur-md"
     >
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <a href={homeHref} class="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] rounded-lg">
+        <a
+          href={homeHref}
+          class="group flex items-center gap-2.5 rounded-xl pr-2 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-[var(--color-lime)]"
+        >
           <img
             src={avatarWinter}
             alt="Аватарка ИНКФ 2026"
-            width="34"
-            height="34"
-            class="h-8.5 w-8.5 rounded-full border border-[var(--color-border-strong)] object-cover"
+            width="36"
+            height="36"
+            class="h-9 w-9 rounded-full border-2 border-[var(--color-accent)] object-cover transition-transform duration-200 group-hover:rotate-6 group-hover:scale-105"
           />
           <div class="leading-tight">
             <span class="font-display block text-xs font-extrabold tracking-tight text-[var(--color-ink)] sm:text-sm">
-              ИНКФ · 2026
+              ИНКФ WRAPPED
             </span>
-            <span class="font-mono-num block text-[10px] text-[var(--color-muted)]">
-              @IdInahyicF
+            <span class="font-mono-num block text-[10px] font-bold text-[var(--color-lime)]">
+              2026 · @IdInahyicF
             </span>
           </div>
         </a>
 
-        <nav aria-label="Навигация по итогам" class="flex items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] p-1">
+        <nav aria-label="Навигация по итогам" class="flex items-center gap-1 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-1">
           <a
             href={homeHref}
             aria-current={activeNav === 'home' ? 'page' : undefined}
             class:list={[
-              'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-150',
+              'btn-fx rounded-full px-3.5 py-1.5 text-xs font-bold',
               activeNav === 'home'
-                ? 'bg-[var(--color-accent)] text-white'
-                : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
+                ? 'bg-[var(--color-accent)] text-white shadow-[0_6px_18px_-6px_oklch(0.63_0.24_18_/_0.75)]'
+                : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-ink)]',
             ]}
           >
             Итоги
@@ -81,10 +84,10 @@ const avatarWinter = withBase('/avatars/winter.jpg');
             href={hallHref}
             aria-current={activeNav === 'hall' ? 'page' : undefined}
             class:list={[
-              'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-150',
+              'btn-fx rounded-full px-3.5 py-1.5 text-xs font-bold',
               activeNav === 'hall'
-                ? 'bg-[var(--color-accent)] text-white'
-                : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]',
+                ? 'bg-[var(--color-accent)] text-white shadow-[0_6px_18px_-6px_oklch(0.63_0.24_18_/_0.75)]'
+                : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-raised)] hover:text-[var(--color-ink)]',
             ]}
           >
             Зал славы
@@ -93,17 +96,17 @@ const avatarWinter = withBase('/avatars/winter.jpg');
       </div>
     </header>
 
-    <main class="mx-auto max-w-5xl px-4 pb-20 pt-5 sm:px-6 sm:pt-8">
+    <main class="mx-auto max-w-5xl px-4 pb-20 pt-5 sm:px-6 sm:pt-7">
       <slot />
     </main>
 
     <footer class="border-t border-[var(--color-border)] py-8 text-center text-xs text-[var(--color-muted)]">
-      <div class="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4">
-        <p class="font-mono-num">
-          🔞 иди нахуй confession ! · 01.01.2026 — 15.12.2026 · 5 328 чистых тейков
+      <div class="mx-auto flex max-w-5xl flex-col items-center gap-1.5 px-4">
+        <p class="font-mono-num font-bold text-[var(--color-ink)]">
+          🔞 иди нахуй confession ! · 01.01.2026 — 15.12.2026
         </p>
-        <p class="text-[11px] opacity-80">
-          Отсеяно 413 ВП и репостов · Собрано специально к Новому 2027 году
+        <p class="font-medium text-[11px]">
+          5 328 чистых тейков · Отсеяно 413 ВП и репостов · К Новому 2027 году
         </p>
       </div>
     </footer>
@@ -115,8 +118,8 @@ const avatarWinter = withBase('/avatars/winter.jpg');
           try {
             tg.ready();
             tg.expand();
-            if (tg.setHeaderColor) tg.setHeaderColor('#14141b');
-            if (tg.setBackgroundColor) tg.setBackgroundColor('#14141b');
+            if (tg.setHeaderColor) tg.setHeaderColor('#12121a');
+            if (tg.setBackgroundColor) tg.setBackgroundColor('#12121a');
           } catch {}
         }
 
@@ -130,6 +133,16 @@ const avatarWinter = withBase('/avatars/winter.jpg');
               e.preventDefault();
               webApp.openTelegramLink(url);
             }
+          });
+        });
+
+        document.querySelectorAll('details.censored-spoiler').forEach((det) => {
+          if (det.dataset.hapticBound) return;
+          det.dataset.hapticBound = '1';
+          det.addEventListener('toggle', () => {
+            try {
+              window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('medium');
+            } catch {}
           });
         });
       }
