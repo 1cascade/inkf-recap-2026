@@ -30,26 +30,30 @@ const fullText = take.text || take.snippet;
 
     {take.sensitive ? (
       <details class="censored-spoiler group mt-4">
-        <summary class="relative block overflow-hidden rounded-xl border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-surface-raised)] p-4">
-          <blockquote class="censored-preview break-words border-l-[3px] border-[var(--color-accent)] pl-3.5 text-sm font-semibold leading-relaxed text-[var(--color-ink)] whitespace-pre-line sm:text-[15px]">
-            {fullText}
-          </blockquote>
+        <summary class="relative block overflow-hidden rounded-xl border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-surface-raised)]">
+          <div class="censored-stage">
+            <div class="censored-preview flex items-center p-4">
+              <blockquote class="w-full break-words border-l-[3px] border-[var(--color-accent)] pl-3.5 text-sm font-semibold leading-relaxed text-[var(--color-ink)] whitespace-pre-line sm:text-[15px]">
+                {fullText}
+              </blockquote>
+            </div>
 
-          <div class="censored-overlay spoiler-veil absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-4 text-center backdrop-blur-[3px]">
-            <span class="font-display inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[10px] font-black tracking-wider text-white shadow-lg">
-              <Icon name="shield-alert" size={13} />
-              <span>CENSORED · 18+</span>
-            </span>
-            <p class="max-w-xs text-xs font-bold text-white drop-shadow">
-              {take.spoiler_reason ?? 'Острый контент — нажми, чтобы снять цензуру'}
-            </p>
-            <span class="btn-fx btn-lime font-mono-num inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold">
-              <Icon name="eye" size={13} />
-              <span>Снять спойлер</span>
-            </span>
+            <div class="censored-overlay spoiler-veil flex min-h-[9.25rem] flex-col items-center justify-center gap-2.5 px-4 py-5 text-center backdrop-blur-[3px]">
+              <span class="font-display inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[10px] font-black tracking-wider text-white shadow-lg">
+                <Icon name="shield-alert" size={13} />
+                <span>CENSORED · 18+</span>
+              </span>
+              <p class="max-w-xs text-xs font-bold text-white drop-shadow">
+                {take.spoiler_reason ?? 'Острый контент — нажми, чтобы снять цензуру'}
+              </p>
+              <span class="btn-fx btn-lime font-mono-num inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-bold">
+                <Icon name="eye" size={13} />
+                <span>Снять спойлер</span>
+              </span>
+            </div>
           </div>
 
-          <div class="censored-close-bar mt-3 flex justify-end">
+          <div class="censored-close-bar flex justify-end px-4 pb-3">
             <span class="font-mono-num inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-surface)] px-2.5 py-1 text-[10px] font-bold text-[var(--color-muted)] hover:text-[var(--color-ink)]">
               <Icon name="eye-off" size={12} />
               <span>Скрыть обратно</span>

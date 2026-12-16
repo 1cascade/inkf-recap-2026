@@ -255,6 +255,16 @@ details.censored-spoiler > summary::-webkit-details-marker {
   display: none;
 }
 
+details.censored-spoiler .censored-stage {
+  display: grid;
+}
+
+details.censored-spoiler .censored-preview,
+details.censored-spoiler .censored-overlay {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+}
+
 details.censored-spoiler .censored-preview {
   filter: blur(9px) saturate(0.6);
   user-select: none;
@@ -269,10 +279,12 @@ details.censored-spoiler[open] .censored-preview {
 }
 
 details.censored-spoiler .censored-overlay {
-  transition: opacity 380ms var(--ease-silk), transform 380ms var(--ease-silk);
+  transition: opacity 340ms var(--ease-silk), transform 340ms var(--ease-silk);
 }
 
 details.censored-spoiler[open] .censored-overlay {
+  position: absolute;
+  inset: 0;
   opacity: 0;
   transform: scale(1.03);
   pointer-events: none;

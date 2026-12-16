@@ -279,40 +279,46 @@ export default function RecapExplorer({ stats, emojiAwards }: Props) {
             </div>
 
             {activeAward.sensitive ? (
-              <div className="relative mt-4 overflow-hidden rounded-xl border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-surface)] p-4">
-                <blockquote
-                  className="break-words border-l-[3px] border-[var(--color-accent)] pl-3.5 text-sm font-semibold leading-relaxed text-[var(--color-ink)] whitespace-pre-line transition-all duration-500 ease-out sm:text-[15px]"
-                  style={{
-                    filter: isRevealed ? 'blur(0px)' : 'blur(9px) saturate(0.6)',
-                    userSelect: isRevealed ? 'auto' : 'none',
-                  }}
-                >
-                  {activeFullText}
-                </blockquote>
-
-                {!isRevealed ? (
-                  <div className="spoiler-veil absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-4 text-center backdrop-blur-[3px]">
-                    <span className="font-display inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[10px] font-black tracking-wider text-white shadow-lg">
-                      <Icon name="shield-alert" size={13} />
-                      <span>CENSORED · 18+</span>
-                    </span>
-                    <p className="max-w-xs text-xs font-bold text-white drop-shadow">
-                      {activeAward.spoiler_reason ?? 'Острый контент 18+'}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        haptic('medium');
-                        setRevealedIds((prev) => ({ ...prev, [activeAward.id]: true }));
+              <div className="relative mt-4 overflow-hidden rounded-xl border border-[oklch(0.63_0.24_18_/_0.45)] bg-[var(--color-surface)]">
+                <div className="grid">
+                  <div className="col-start-1 row-start-1 flex items-center p-4">
+                    <blockquote
+                      className="w-full break-words border-l-[3px] border-[var(--color-accent)] pl-3.5 text-sm font-semibold leading-relaxed text-[var(--color-ink)] whitespace-pre-line transition-all duration-500 ease-out sm:text-[15px]"
+                      style={{
+                        filter: isRevealed ? 'blur(0px)' : 'blur(9px) saturate(0.6)',
+                        userSelect: isRevealed ? 'auto' : 'none',
                       }}
-                      className="btn-fx btn-lime font-mono-num inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold"
                     >
-                      <Icon name="eye" size={13} />
-                      <span>Снять спойлер</span>
-                    </button>
+                      {activeFullText}
+                    </blockquote>
                   </div>
-                ) : (
-                  <div className="mt-3 flex justify-end">
+
+                  {!isRevealed && (
+                    <div className="spoiler-veil col-start-1 row-start-1 flex min-h-[9.25rem] flex-col items-center justify-center gap-2.5 px-4 py-5 text-center backdrop-blur-[3px]">
+                      <span className="font-display inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-3 py-1 text-[10px] font-black tracking-wider text-white shadow-lg">
+                        <Icon name="shield-alert" size={13} />
+                        <span>CENSORED · 18+</span>
+                      </span>
+                      <p className="max-w-xs text-xs font-bold text-white drop-shadow">
+                        {activeAward.spoiler_reason ?? 'Острый контент 18+'}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          haptic('medium');
+                          setRevealedIds((prev) => ({ ...prev, [activeAward.id]: true }));
+                        }}
+                        className="btn-fx btn-lime font-mono-num inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold"
+                      >
+                        <Icon name="eye" size={13} />
+                        <span>Снять спойлер</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {isRevealed && (
+                  <div className="flex justify-end px-4 pb-3">
                     <button
                       type="button"
                       onClick={() => {
